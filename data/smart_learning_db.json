@@ -1,0 +1,17 @@
+{
+  "students": {
+    "Kỳ Anh": {
+      "name": "Kỳ Anh",
+      "className": "10A1",
+      "schoolName": "THCS & THPT Ngôi Sao",
+      "teacherName": "Cô Ra AI",
+      "completedLessonIds": [],
+      "flashcardMastery": {},
+      "examResults": [],
+      "practiceSubmissions": [],
+      "chatHistory": [],
+      "lastActiveAt": "2026-11-20T10:32:06.947Z"
+    }
+  },
+  "pendingQuestions": []
+}

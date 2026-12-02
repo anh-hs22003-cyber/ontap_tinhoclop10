@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --tech-green-deep: #052E22;
+    --tech-green-mid: #064E3B;
+    --tech-green-primary: #047857;
+    --tech-green-hover: #059669;
+    --tech-green-glow: #34D399;
+    --light-orange-card: #FFF4E6;
+    --light-orange-soft: #FFFBF5;
+    --light-orange-border: #FDBA74;
+    --light-orange-text: #FED7AA;
+    --light-orange-label: #C2410C;
+    --chart-orange-point: #FB923C;
+    --canvas-bg: #F4FBF8;
+    --pure-white: #FFFFFF;
+  }
+
+  html,
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    background-color: #F4FBF8;
+    color: #052E22;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  .font-mono-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tech-card-glow {
+  box-shadow: 0 4px 18px -4px rgba(5, 46, 34, 0.1), 0 0 0 1px rgba(253, 186, 116, 0.75);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tech-card-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(4, 120, 87, 0.22), 0 0 0 1.5px #34D399;
+}
+
+.navy-hero-gradient {
+  background: linear-gradient(135deg, #052E22 0%, #064E3B 55%, #047857 100%);
+}
+
+.tech-dark-panel {
+  background: linear-gradient(145deg, #052E22 0%, #064E3B 100%);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  box-shadow: 0 8px 24px -6px rgba(5, 46, 34, 0.35), inset 0 1px 0 rgba(52, 211, 153, 0.18);
+}
+
+.cyan-border-glow {
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.32);
+}
+
+/* Tactile button micro-interactions & sheen animation (compositor-only) */
+:where(button:not(:disabled)) {
+  cursor: pointer;
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+:where(button:not(:disabled)):active {
+  transform: scale(0.97);
+}
+
+:where(button:not(:disabled)):focus-visible {
+  outline: 2px solid #34D399;
+  outline-offset: 2px;
+}
+
+.btn-tech-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-tech-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 75%
+  );
+  transform: translateX(-135%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-tech-shine:hover::after {
+  transform: translateX(135%);
+}
+
+/* 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-card-glow,
+  .tech-card-glow:hover,
+  :where(button:not(:disabled)),
+  :where(button:not(:disabled)):active,
+  .btn-tech-shine::after,
+  .btn-tech-shine:hover::after {
+    transition: none;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-full-width {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

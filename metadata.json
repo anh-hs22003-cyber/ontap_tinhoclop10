@@ -1,0 +1,6 @@
+{
+  "name": "SMART LEARNING – TIN HỌC 10",
+  "description": "Nền tảng học tập, ôn luyện, kiểm tra và đánh giá năng lực môn Tin học 10 (Kết nối tri thức với cuộc sống) cùng trợ lý Cô Ra AI – Trường THCS & THPT Ngôi Sao.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
